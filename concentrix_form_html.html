@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concentrix - Candidate Information Form</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.light {
+            background: linear-gradient(135deg, #eff6ff 0%, #f3e8ff 100%);
+        }
+
+        body.dark {
+            background-color: #111827;
+        }
+
+        .container {
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .form-card {
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: 0.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            transition: background-color 0.3s;
+        }
+
+        .light .form-card {
+            background-color: white;
+        }
+
+        .dark .form-card {
+            background-color: #1f2937;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #9333ea 0%, #2563eb 100%);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .dark .header {
+            background: linear-gradient(135deg, #581c87 0%, #1e3a8a 100%);
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem;
+            border-radius: 9999px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .logo-container {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            padding: 0.75rem;
+        }
+
+        .header h1 {
+            font-size: 2.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.125rem;
+            color: #e9d5ff;
+        }
+
+        .header .subtitle {
+            font-size: 0.875rem;
+            color: #ddd6fe;
+            margin-top: 0.5rem;
+        }
+
+        .form-content {
+            padding: 2rem;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .dark .section {
+            border-bottom-color: #374151;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-header svg {
+            margin-right: 0.5rem;
+        }
+
+        .light .section-header svg {
+            color: #9333ea;
+        }
+
+        .dark .section-header svg {
+            color: #c084fc;
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .light .section-header h2 {
+            color: #1f2937;
+        }
+
+        .dark .section-header h2 {
+            color: #f3f4f6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .full-width {
+                grid-column: span 2;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .light label {
+            color: #374151;
+        }
+
+        .dark label {
+            color: #d1d5db;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .light input, .light select {
+            background-color: white;
+            color: #111827;
+        }
+
+        .dark input, .dark select {
+            background-color: #374151;
+            border-color: #4b5563;
+            color: white;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #9333ea;
+            box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.1);
+        }
+
+        .dark input::placeholder {
+            color: #9ca3af;
+        }
+
+        .submit-container {
+            display: flex;
+            justify-content: center;
+            padding-top: 1.5rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #9333ea 0%, #2563eb 100%);
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #7c3aed 0%, #1d4ed8 100%);
+            transform: scale(1.05);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+
+        .icon-inline {
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 0.25rem;
+        }
+    </style>
+</head>
+<body class="light">
+    <div class="container">
+        <div class="form-card">
+            <div class="header">
+                <button class="theme-toggle" onclick="toggleTheme()" type="button">
+                    <svg id="themeIcon" width="20" height="20" fill="white"></svg>
+                </button>
+                
+                <div class="logo-container">
+                    <svg viewBox="0 0 200 200" style="width: 100%; height: 100%;">
+                        <defs>
+                            <linearGradient id="concentrixGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#9333EA;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#2563EB;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="100" cy="60" r="25" fill="url(#concentrixGradient)" />
+                        <circle cx="60" cy="120" r="20" fill="url(#concentrixGradient)" />
+                        <circle cx="140" cy="120" r="20" fill="url(#concentrixGradient)" />
+                        <path d="M 60 120 Q 100 160 140 120" stroke="url(#concentrixGradient)" stroke-width="8" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h1>Concentrix</h1>
+                <p>Candidate Information Form</p>
+                <p class="subtitle">Please fill out all required fields marked with *</p>
+            </div>
+
+            <div class="form-content">
+                <div class="section">
+                    <div class="section-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <h2>Personal Information</h2>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Arabic Given Name(s)</label>
+                            <input type="text" id="arabicGivenName" dir="rtl">
+                        </div>
+                        <div class="form-group">
+                            <label>Arabic Family Name</label>
+                            <input type="text" id="arabicFamilyName" dir="rtl">
+                        </div>
+                        <div class="form-group">
+                            <label>Given Name(s) - Latin Script <span class="required">*</span></label>
+                            <input type="text" id="givenNameLatin" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Father's Name - Latin Script <span class="required">*</span></label>
+                            <input type="text" id="fatherNameLatin" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Family Name - Latin Script <span class="required">*</span></label>
+                            <input type="text" id="familyNameLatin" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        <h2>Contact Information</h2>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Phone Device Type <span class="required">*</span></label>
+                            <select id="phoneDeviceType" required>
+                                <option value="">Select type</option>
+                                <option value="mobile">Mobile</option>
+                                <option value="landline">Landline</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Country Phone Code <span class="required">*</span></label>
+                            <input type="text" id="countryPhoneCode" placeholder="+20" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="phoneNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Extension</label>
+                            <input type="text" id="phoneExtension">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>
+                                <svg class="icon-inline" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                Email Address <span class="required">*</span>
+                            </label>
+                            <input type="email" id="email" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <h2>Address</h2>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label>Address Line 1</label>
+                            <input type="text" id="addressLine1">
+                        </div>
+                        <div class="form-group">
+                            <label>Governorate</label>
+                            <input type="text" id="governorate">
+                        </div>
+                        <div class="form-group">
+                            <label>Postal Code</label>
+                            <input type="text" id="postalCode">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                        <h2>Job Information</h2>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label>Position Applying For</label>
+                            <input type="text" id="position">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="submit-container">
+                    <button class="submit-btn" onclick="submitForm()" type="button" id="submitBtn">
+                        Submit Application
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize theme
+        let isDark = false;
+        updateThemeIcon();
+
+        function toggleTheme() {
+            isDark = !isDark;
+            document.body.className = isDark ? 'dark' : 'light';
+            updateThemeIcon();
+        }
+
+        function updateThemeIcon() {
+            const icon = document.getElementById('themeIcon');
+            if (isDark) {
+                icon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+            } else {
+                icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+            }
+        }
+
+        function submitForm() {
+            const formData = {
+                arabicGivenName: document.getElementById('arabicGivenName').value,
+                arabicFamilyName: document.getElementById('arabicFamilyName').value,
+                givenNameLatin: document.getElementById('givenNameLatin').value,
+                fatherNameLatin: document.getElementById('fatherNameLatin').value,
+                familyNameLatin: document.getElementById('familyNameLatin').value,
+                phoneDeviceType: document.getElementById('phoneDeviceType').value,
+                countryPhoneCode: document.getElementById('countryPhoneCode').value,
+                phoneNumber: document.getElementById('phoneNumber').value,
+                phoneExtension: document.getElementById('phoneExtension').value,
+                email: document.getElementById('email').value,
+                addressLine1: document.getElementById('addressLine1').value,
+                governorate: document.getElementById('governorate').value,
+                postalCode: document.getElementById('postalCode').value,
+                position: document.getElementById('position').value
+            };
+
+            // Validate required fields
+            if (!formData.givenNameLatin || !formData.fatherNameLatin || !formData.familyNameLatin || 
+                !formData.phoneDeviceType || !formData.countryPhoneCode || !formData.phoneNumber || !formData.email) {
+                alert('Please fill in all required fields marked with *');
+                return;
+            }
+
+            // Disable button
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.textContent = 'Submitting...';
+
+            const messageBody = `*New Candidate Application - Concentrix*
+
+*PERSONAL INFORMATION:*
+• Arabic Given Name: ${formData.arabicGivenName || 'N/A'}
+• Arabic Family Name: ${formData.arabicFamilyName || 'N/A'}
+• Given Name (Latin): ${formData.givenNameLatin}
+• Father's Name (Latin): ${formData.fatherNameLatin}
+• Family Name (Latin): ${formData.familyNameLatin}
+
+*CONTACT INFORMATION:*
+• Phone Device Type: ${formData.phoneDeviceType}
+• Country Phone Code: ${formData.countryPhoneCode}
+• Phone Number: ${formData.phoneNumber}
+• Phone Extension: ${formData.phoneExtension || 'N/A'}
+• Email: ${formData.email}
+
+*ADDRESS:*
+• Address Line 1: ${formData.addressLine1 || 'N/A'}
+• Governorate: ${formData.governorate || 'N/A'}
+• Postal Code: ${formData.postalCode || 'N/A'}
+
+*JOB INFORMATION:*
+• Position Applying For: ${formData.position || 'N/A'}
+
+Submitted on: ${new Date().toLocaleString()}`;
+
+            const emailBody = messageBody.replace(/\*/g, '');
+            const whatsappMessage = encodeURIComponent(messageBody);
+            
+            const mailtoLink = `mailto:msyd46162@gmail.com,contact.medo.priv@gmail.com?subject=New Candidate Application - ${formData.givenNameLatin} ${formData.familyNameLatin}&body=${encodeURIComponent(emailBody)}`;
+            const whatsappLink = `https://wa.me/201551067562?text=${whatsappMessage}`;
+            
+            // Open email
+            window.open(mailtoLink, '_blank');
+            
+            // Open WhatsApp after short delay
+            setTimeout(() => {
+                window.open(whatsappLink, '_blank');
+            }, 500);
+            
+            // Re-enable button and show success message
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.textContent = 'Submit Application';
+                alert('Your application has been submitted successfully! Please check your email client and WhatsApp to complete the submission.');
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
